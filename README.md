@@ -169,7 +169,7 @@ Plan- och funktionsinformationen verifierades den 2 augusti 2026. Planer, gräns
 
 ## ChatGPT Sites-status
 
-V0.3.1 förbereds för en ägarbegränsad ChatGPT Site från samma Git-commit som repositoryts release. Ingen appdatabas, Site-lagring, serverless-backend, appinloggning, secret eller AI-tjänst behövs. Den ägarbegränsade hostingåtkomsten kan däremot kräva inloggning hos ChatGPT för att plattformen ska kontrollera vem som får besöka Siten. Exakt Site-version, URL, verifierad åtkomst och QA-status dokumenteras i `V0_3_1_RELEASE_REPORT.md` när deploymenten är klar. Siten ska inte göras offentlig utan ett nytt uttryckligt beslut.
+Ett ägarbegränsat ChatGPT Sites-projekt är provisionerat för v0.3.1. En liveversion publiceras först från en sparad och verifierad Git-commit. Ingen appdatabas, Site-lagring, serverless-backend, appinloggning, secret eller AI-tjänst behövs. Den ägarbegränsade hostingåtkomsten kan däremot kräva inloggning hos ChatGPT för att plattformen ska kontrollera vem som får besöka Siten. Exakt Site-version, URL, verifierad åtkomst och QA-status dokumenteras i `V0_3_1_RELEASE_REPORT.md` när deploymenten är klar. Siten ska inte göras offentlig utan ett nytt uttryckligt beslut.
 
 ## Mappstruktur
 
