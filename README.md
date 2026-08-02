@@ -26,7 +26,7 @@ Hostingplattformen levererar däremot webbplatsens statiska HTML-, CSS- och Java
 - ChatGPT-guiden är verifierad den 2 augusti 2026 mot officiella OpenAI-källor och beskriver Free, Go, Plus och Pro utan en universell planrekommendation.
 - Work beskrivs som ett arbetsläge, inte ett abonnemang. Sites beskrivs som en separat betafunktion vars tillgänglighet beror på plan, region, konto och arbetsyta.
 - V0.3-funktionerna och regressionstesterna är bevarade. Ingen AI-funktion, API-nyckel, chatbot eller Ask Echo-knapp har lagts till.
-- Repository- och hostingunderlaget är rensat för en gemensam GitHub- och ChatGPT Sites-release från samma källkod.
+- Repository- och hostingunderlaget är rensat för en gemensam GitHub- och ChatGPT Sites-release från samma källkod. Vite-bygget skapar nu både statiska klientfiler och en minimal Sites-worker som endast lämnar över till dessa filer.
 
 ## Nytt i version 0.3
 
@@ -143,7 +143,7 @@ CURRENT_STATUS.md
 
 ## Krav och kommandon
 
-- Node.js 20.19 eller senare
+- Node.js 22.13 eller senare
 - pnpm 10 eller senare
 
 ```bash
@@ -154,7 +154,7 @@ pnpm build
 pnpm preview
 ```
 
-`test` kör Vitest och Testing Library i jsdom. `build` kör TypeScript-projektbygget och skapar en optimerad Vite-build i `dist/`.
+`test` kör Vitest och Testing Library i jsdom. `build` kör TypeScript-projektbygget, skapar en optimerad Vite-build och validerar den Sites-kompatibla artifacten i `dist/`. Worker-lagret har inga app-API:er; det delegerar endast till de statiska resurserna.
 
 ## ChatGPT-guidens källor
 
@@ -191,6 +191,13 @@ docs/
   FIDELITY_LEDGER.md visuell jämförelse och dokumenterade avvikelser
 .openai/
   hosting.json      ChatGPT Sites-projektets icke-hemliga koppling
+build/
+  sites-vite-plugin.ts  paketerar Sites-metadata i build-artifacten
+scripts/
+  clean-dist.mjs     tar bort tidigare build-output före varje releasebuild
+  validate-sites-build.mjs  verifierar worker, manifest och klientresurser
+worker/
+  index.js          minimal statisk Sites-worker utan app-backend
 ```
 
 ## Tillgänglighet och responsivitet

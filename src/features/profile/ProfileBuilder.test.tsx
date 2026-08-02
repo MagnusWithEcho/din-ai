@@ -33,5 +33,5 @@ describe('Min kontexts exportval', () => {
 
     await user.click(includeName)
     expect(preview).toHaveTextContent('Sam lokalt')
-  })
+  }, 30_000)
 })

@@ -3,6 +3,8 @@ dist/
 coverage/
 .vite/
 .vitest/
+.wrangler/
+.dev.vars*
 *.tsbuildinfo
 
 .env
