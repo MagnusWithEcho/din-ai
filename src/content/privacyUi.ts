@@ -14,7 +14,7 @@ export const privacyUi = {
     replacementNotice: 'När du fortsätter ersätts informationen som finns i den här webbläsaren med innehållet i backupen.',
     importAndReplace: 'Importera och ersätt',
     cancel: 'Avbryt',
-    legacyLabel: 'Äldre v0.1-format',
+    legacyLabel: (schemaVersion: 1 | 2) => `Äldre v0.${schemaVersion}-format`,
     unknownDate: 'Exportdatum saknas i filen',
     unknownVersion: 'Versionsuppgift saknas i filen',
     fields: {

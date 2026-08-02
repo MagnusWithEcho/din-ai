@@ -27,6 +27,7 @@ Hostingplattformen levererar däremot webbplatsens statiska HTML-, CSS- och Java
 - Work beskrivs som ett arbetsläge, inte ett abonnemang. Sites beskrivs som en separat betafunktion vars tillgänglighet beror på plan, region, konto och arbetsyta.
 - V0.3-funktionerna och regressionstesterna är bevarade. Ingen AI-funktion, API-nyckel, chatbot eller Ask Echo-knapp har lagts till.
 - Repository- och hostingunderlaget är rensat för en gemensam GitHub- och ChatGPT Sites-release från samma källkod. Vite-bygget skapar nu både statiska klientfiler och en minimal Sites-worker som endast lämnar över till dessa filer.
+- Importförhandsvisningen skiljer nu sanningsenligt mellan råa v0.1- och v0.2-backuper innan de migreras till schema 3.
 
 ## Nytt i version 0.3
 
@@ -169,7 +170,7 @@ Plan- och funktionsinformationen verifierades den 2 augusti 2026. Planer, gräns
 
 ## ChatGPT Sites-status
 
-Ett ägarbegränsat ChatGPT Sites-projekt är provisionerat för v0.3.1. En liveversion publiceras först från en sparad och verifierad Git-commit. Ingen appdatabas, Site-lagring, serverless-backend, appinloggning, secret eller AI-tjänst behövs. Den ägarbegränsade hostingåtkomsten kan däremot kräva inloggning hos ChatGPT för att plattformen ska kontrollera vem som får besöka Siten. Exakt Site-version, URL, verifierad åtkomst och QA-status dokumenteras i `V0_3_1_RELEASE_REPORT.md` när deploymenten är klar. Siten ska inte göras offentlig utan ett nytt uttryckligt beslut.
+V0.3.1 är driftsatt på [din-ai.magnuswithecho.chatgpt.site](https://din-ai.magnuswithecho.chatgpt.site) under ägarbegränsad åtkomst. Plattformen kräver ChatGPT-inloggning för att kontrollera att besökaren är tillåten. Ingen appdatabas, Site-lagring, app-backend, appinloggning, secret eller AI-tjänst används. Exakt Site-version, verifierad åtkomst och QA-resultat finns i `V0_3_1_RELEASE_REPORT.md`. Siten ska inte göras offentlig utan ett nytt uttryckligt beslut från Magnus.
 
 ## Mappstruktur
 

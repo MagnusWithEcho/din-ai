@@ -203,7 +203,11 @@ export function SystemOverview() {
               </div>
               <div>
                 <dt>{privacyUi.import.fields.appVersion}</dt>
-                <dd>{pendingImport.metadata.appVersion ?? (pendingImport.metadata.isLegacy ? privacyUi.import.legacyLabel : privacyUi.import.unknownVersion)}</dd>
+                <dd>{pendingImport.metadata.appVersion ?? (
+                  pendingImport.metadata.schemaVersion === 1 || pendingImport.metadata.schemaVersion === 2
+                    ? privacyUi.import.legacyLabel(pendingImport.metadata.schemaVersion)
+                    : privacyUi.import.unknownVersion
+                )}</dd>
               </div>
               <div>
                 <dt>{privacyUi.import.fields.schemaVersion}</dt>

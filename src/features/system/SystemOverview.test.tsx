@@ -32,6 +32,23 @@ function backupFile(profileName: string) {
   return file
 }
 
+function rawLegacyBackupFile(schemaVersion: 1 | 2) {
+  const current = createDefaultData()
+  const legacy = {
+    schemaVersion,
+    base: current.base,
+    profile: current.profile,
+    skills: current.skills,
+    continuity: current.continuity,
+    onboardingPath: current.onboardingPath,
+    updatedAt: current.updatedAt,
+  }
+  const json = JSON.stringify(legacy)
+  const file = new File([json], `broke-v0.${schemaVersion}-backup.json`, { type: 'application/json' })
+  Object.defineProperty(file, 'text', { value: () => Promise.resolve(json) })
+  return file
+}
+
 describe('SystemOverview data controls', () => {
   beforeEach(() => {
     localStorage.clear()
@@ -80,6 +97,20 @@ describe('SystemOverview data controls', () => {
     expect(screen.getByTestId('profile-name')).toHaveTextContent('Nuvarande profil')
     expect(JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}').profile?.name).toBe('Nuvarande profil')
     await waitFor(() => expect(screen.getByRole('button', { name: 'Importera backup' })).toHaveFocus())
+  })
+
+  it.each([
+    [1, 'Äldre v0.1-format'],
+    [2, 'Äldre v0.2-format'],
+  ] as const)('visar rätt versionsetikett för en rå schema-%i-backup', async (schemaVersion, expectedLabel) => {
+    const user = userEvent.setup()
+    const { container } = renderSystem()
+    const input = container.querySelector<HTMLInputElement>('input[type="file"]')
+
+    await user.upload(input!, rawLegacyBackupFile(schemaVersion))
+
+    const dialog = await screen.findByRole('dialog', { name: 'Granska backupen före import' })
+    expect(within(dialog).getByText(expectedLabel)).toBeInTheDocument()
   })
 
   it('ersätter granskad data först när importen bekräftas', async () => {
