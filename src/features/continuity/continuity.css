@@ -1,0 +1,38 @@
+.continuity-page { max-width: 1460px; margin: 0 auto; }
+.continuity-page > .notice { margin-bottom: 18px; }
+.continuity-meta { display: flex; align-items: stretch; gap: 0; margin-bottom: 22px; border: 1.5px solid var(--ink); background: rgba(251,249,243,.55); }
+.continuity-meta > div { min-width: 150px; padding: 12px 18px; border-right: 1px solid var(--soft-line); }
+.continuity-meta span, .continuity-meta strong { display: block; }
+.continuity-meta span { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+.continuity-meta strong { margin-top: 3px; font-size: 18px; }
+.continuity-meta .button { margin: 6px 8px 6px auto; }
+.continuity-workspace { display: grid; grid-template-columns: minmax(430px,.9fr) minmax(480px,1.1fr); gap: 24px; align-items: start; }
+.continuity-form { border-top: 2px solid var(--ink); }
+.continuity-questions { margin: 0; padding: 0; list-style: none; }
+.continuity-questions li { display: grid; grid-template-columns: 46px 1fr; gap: 14px; padding: 20px 0; border-bottom: 1px solid var(--soft-line); }
+.continuity-questions__number { padding-top: 2px; color: var(--blue); font-family: "Courier New", monospace; font-weight: 800; }
+.continuity-questions textarea { min-height: 88px; }
+.continuity-preview { position: sticky; top: 20px; }
+.document-tabs { display: grid; grid-template-columns: 1fr 1fr; }
+.document-tabs button { min-height: 50px; border: 1.5px solid var(--ink); border-bottom: 0; background: var(--surface); font-weight: 800; }
+.document-tabs button + button { border-left: 0; }
+.document-tabs button.is-active { color: white; background: var(--blue); }
+.continuity-actions { display: flex; align-items: center; gap: 14px; margin-top: 12px; }
+.continuity-actions span { color: var(--green); font-size: 14px; }
+.continuity-previewing-history { display: flex; min-height: 48px; align-items: center; justify-content: space-between; gap: 12px; padding: 7px 10px 7px 14px; color: var(--blue); border: 1.5px solid var(--blue); border-bottom: 0; background: rgba(23,71,209,.06); font-size: 13px; font-weight: 750; }
+.continuity-history { margin-top: 30px; border-top: 2px solid var(--ink); }
+.continuity-history > header { display: flex; align-items: start; justify-content: space-between; gap: 20px; padding: 18px 0 14px; border-bottom: 1px solid var(--soft-line); }
+.continuity-history h2 { margin: 0 0 5px; font-size: 24px; }
+.continuity-history header p { max-width: 720px; margin: 0; color: var(--muted); line-height: 1.45; }
+.continuity-history header > strong { color: var(--blue); font-size: 13px; }
+.continuity-history ol { margin: 0; padding: 0; list-style: none; }
+.continuity-history li { display: grid; grid-template-columns: minmax(150px,.35fr) minmax(0,1fr); align-items: center; gap: 20px; padding: 13px 0; border-bottom: 1px solid var(--soft-line); }
+.continuity-history li.is-active { box-shadow: inset 4px 0 0 var(--blue); padding-left: 12px; }
+.continuity-history li > div:first-child strong, .continuity-history li > div:first-child span { display: block; }
+.continuity-history li > div:first-child span { margin-top: 4px; color: var(--muted); font-size: 12px; }
+.continuity-history__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 7px; }
+.continuity-history__actions .button { min-height: 40px; padding: 8px 10px; font-size: 12px; }
+.continuity-history__empty { margin: 0; padding: 20px 0; color: var(--muted); }
+@media (max-width: 1050px) { .continuity-workspace { grid-template-columns: 1fr; } .continuity-preview { position: static; } }
+@media (max-width: 700px) { .continuity-history li { grid-template-columns: 1fr; gap: 10px; } .continuity-history__actions { justify-content: flex-start; } }
+@media (max-width: 600px) { .continuity-meta { display: grid; grid-template-columns: 1fr 1fr; } .continuity-meta .button { grid-column: 1 / -1; margin: 6px; } .continuity-questions li { grid-template-columns: 32px 1fr; } .continuity-actions, .continuity-previewing-history { display: grid; } .continuity-history > header { display: grid; } .continuity-history__actions { display: grid; grid-template-columns: 1fr; } .continuity-history__actions .button { width: 100%; } }

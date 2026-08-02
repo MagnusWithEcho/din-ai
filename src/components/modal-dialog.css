@@ -1,0 +1,67 @@
+.modal-backdrop {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  background: rgba(23, 23, 20, 0.56);
+}
+
+.modal-dialog {
+  width: min(620px, 100%);
+  max-height: min(760px, calc(100vh - 44px));
+  overflow: auto;
+  border: 2px solid var(--ink);
+  border-radius: 5px;
+  background: var(--paper);
+  box-shadow: 8px 8px 0 rgba(23, 23, 20, 0.28);
+}
+
+.modal-dialog--danger { border-color: var(--red); }
+
+.modal-dialog__header {
+  padding: 24px 26px 18px;
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.modal-dialog--danger .modal-dialog__header { border-color: var(--red); }
+
+.modal-dialog__header h2 {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.modal-dialog__body {
+  padding: 24px 26px;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.modal-dialog__body > :last-child { margin-bottom: 0; }
+
+.modal-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 18px 26px 24px;
+  border-top: 1px solid var(--soft-line);
+}
+
+@media (max-width: 540px) {
+  .modal-backdrop { align-items: end; padding: 10px; }
+  .modal-dialog { max-height: calc(100vh - 20px); }
+  .modal-dialog__header, .modal-dialog__body { padding-left: 20px; padding-right: 20px; }
+  .modal-dialog__actions { display: grid; padding: 16px 20px 20px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .modal-dialog { animation: modal-enter 160ms ease-out; }
+  @keyframes modal-enter {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
